@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サイトへ移動</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:60px 20px;">
+  <h2>リンク先へ移動します</h2>
+  <p>下の「終了する」ボタンを押すと、「サイトへ移動」が押せるようになります。</p>
+
+  <!-- 終了するボタン -->
+  <div style="margin-bottom: 20px;">
+    <button id="endBtn" type="button" onclick="enableMove()" style="padding:15px 35px;font-size:18px;cursor:pointer;">
+      終了する
+    </button>
+  </div>
+
+  <!-- サイトへ移動ボタン（最初は disabled で押せない） -->
+  <div>
+    <button id="moveBtn" type="button" onclick="goToSite()" disabled style="padding:15px 35px;font-size:18px;cursor:not-allowed;opacity:0.5;">
+      サイトへ移動
+    </button>
+  </div>
+
+  <script>
+    function enableMove() {
+      const moveBtn = document.getElementById('moveBtn');
+      const endBtn = document.getElementById('endBtn');
+
+      // 「サイトへ移動」を押せるようにする
+      moveBtn.disabled = false;
+      moveBtn.style.cursor = 'pointer';
+      moveBtn.style.opacity = '1';
+
+      // 「終了する」を押し終わった状態にする
+      endBtn.disabled = true;
+      endBtn.textContent = '終了しました';
+      endBtn.style.cursor = 'default';
+      endBtn.style.opacity = '0.5';
+    }
+
+    function goToSite() {
+      // 指定のURLへリダイレクト（移動）
+      location.href = 'https://zangeki-versus.kumao.app/';
+    }
+  </script>
+</body>
+</html>
